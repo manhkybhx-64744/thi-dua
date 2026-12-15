@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>BHX Thi đua</title>
+<meta name="theme-color" content="#0a5a37">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="BHX Thi đua">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="favicon.png">
+<style>
+html,body{margin:0;height:100%;background:#0a5a37;overflow:hidden}
+#top{height:env(safe-area-inset-top);background:#0a5a37}
+#app{position:fixed;left:0;right:0;top:env(safe-area-inset-top);bottom:env(safe-area-inset-bottom);width:100%;height:calc(100% - env(safe-area-inset-top) - env(safe-area-inset-bottom));border:0;background:#f5f7f6}
+#bot{position:fixed;left:0;right:0;bottom:0;height:env(safe-area-inset-bottom);background:#fff}
+#splash{position:fixed;inset:0;background:#0a5a37;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;font:600 15px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#fff;transition:opacity .35s}
+#splash img{width:96px;height:96px;border-radius:22px;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+#splash.an{opacity:0;pointer-events:none}
+.dot{width:28px;height:28px;border:3px solid rgba(255,255,255,.3);border-top-color:#ffd600;border-radius:50%;animation:q 1s linear infinite}
+@keyframes q{to{transform:rotate(360deg)}}
+#off{display:none;position:fixed;inset:0;background:#0a5a37;color:#fff;font:600 15px system-ui,sans-serif;align-items:center;justify-content:center;text-align:center;padding:24px}
+</style>
+</head>
+<body>
+<div id="top"></div><div id="bot"></div>
+<iframe id="app" title="BHX Thi đua" allow="clipboard-write; web-share; fullscreen"></iframe>
+<div id="splash"><img src="icon-192.png" alt=""><div>BHX Thi đua</div><div class="dot"></div></div>
+<div id="off">Mất kết nối mạng.<br>Bật mạng rồi mở lại app.</div>
+<script>
+// Link web thi đua gốc (giữ nguyên dữ liệu, thiết kế, khóa mã 0695 xử lý trên máy chủ)
+var WEB='https://script.google.com/macros/s/AKfycbxxErG6XQGOhpmsn2VqHUer0pA5pjJQ1zTFNc82Z91QAufROjPmT2sEVnazV52G9OtaTA/exec';
+var f=document.getElementById('app'),sp=document.getElementById('splash');
+// chuyển tiếp ?tab=, ?cum= ... sang web gốc
+// ?app=1: web thi đua bật giao diện app (menu biểu tượng); chuyển tiếp ?tab=, ?cum=
+var q=new URLSearchParams(location.search);q.set('app','1');
+f.src=WEB+'?'+q.toString();
+f.addEventListener('load',function(){setTimeout(function(){sp.classList.add('an')},400)});setTimeout(function(){sp.classList.add('an')},7000);
+setTimeout(function(){sp.classList.add('an')},15000);
+if(!navigator.onLine){document.getElementById('off').style.display='flex'}
+addEventListener('online',function(){location.reload()});
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){})}
+</script>
+</body>
+</html>
