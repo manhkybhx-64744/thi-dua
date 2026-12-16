@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>BHX Vận hành</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a5a37">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="BHX Vận hành">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="favicon.png">
+<style>
+html,body{margin:0;height:100%;background:#0a5a37;overflow:hidden}
+#app{position:fixed;left:0;right:0;top:env(safe-area-inset-top);width:100%;height:calc(100% - env(safe-area-inset-top) - env(safe-area-inset-bottom));border:0;background:#eef2f0}
+#bot{position:fixed;left:0;right:0;bottom:0;height:env(safe-area-inset-bottom);background:#eef2f0}
+@media (prefers-color-scheme:dark){#bot,#app{background:#0d1210}}
+#splash{position:fixed;inset:0;background:#0a5a37;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;font:600 15px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#fff;transition:opacity .25s}
+#splash img{width:96px;height:96px;border-radius:22px;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+#splash.an{opacity:0;pointer-events:none}
+.dot{width:28px;height:28px;border:3px solid rgba(255,255,255,.3);border-top-color:#ffd600;border-radius:50%;animation:q 1s linear infinite}
+@keyframes q{to{transform:rotate(360deg)}}
+#off{display:none;position:fixed;inset:0;background:#0a5a37;color:#fff;font:600 15px system-ui,sans-serif;align-items:center;justify-content:center;text-align:center;padding:24px}
+</style>
+</head>
+<body>
+<div id="bot"></div>
+<iframe id="app" title="BHX Vận hành" allow="clipboard-write; web-share; fullscreen; geolocation"></iframe>
+<div id="splash"><img src="icon-192.png" alt=""><div>BHX Vận hành</div><div class="dot"></div></div>
+<div id="off">Mất kết nối mạng.<br>Bật mạng rồi mở lại app.</div>
+<script>
+// 16/12/2026: vỏ app cho Dashboard KQKD. Giao diện + số lần trước nằm trong IndexedDB "bhx-vh" (không dùng chung chỗ với app Thi đua), mở ra thấy ngay; số mới về thì tự thay.
+var WEB='https://script.google.com/macros/s/AKfycbyNwwIEql1TGRXVtRI9qSPyrZyIwCark0UuQJLT25ZTbz8ZPVzO5S6d_7wa9Hk6mWuA/exec';
+var f=document.getElementById('app'),sp=document.getElementById('splash');
+function an(){sp.classList.add('an')}
+function kho(){   // kho khoá → {t,v}; hỏng kho thì app vẫn chạy, chỉ không nhớ
+  var db=new Promise(function(ok){try{var r=indexedDB.open('bhx-vh',1);r.onupgradeneeded=function(){r.result.createObjectStore('kv')};r.onsuccess=function(){ok(r.result)};r.onerror=function(){ok(null)}}catch(e){ok(null)}});
+  function lam(md,g){return db.then(function(d){return d&&new Promise(function(ok){try{var q=g(d.transaction('kv',md).objectStore('kv'));q.onsuccess=function(){ok(q.result)};q.onerror=function(){ok(null)}}catch(e){ok(null)}})})}
+  return{lay:function(k){return lam('readonly',function(s){return s.get(k)})},luu:function(k,v){return lam('readwrite',function(s){return s.put({t:Date.now(),v:v},k)})},
+    don:function(ngay){return db.then(function(d){if(!d)return;try{var s=d.transaction('kv','readwrite').objectStore('kv'),c=s.openCursor();c.onsuccess=function(){var r=c.result;if(!r)return;if(String(r.key)!=='html'&&Date.now()-r.value.t>ngay*864e5)r.delete();r.continue()}}catch(e){}})}}
+}
+function stub(WEB,SEARCH,kho){
+  var K=kho(),VUA={},XOA=0;
+  // không nhớ: tab 🔒, kiểm mã, hồ sơ có ghi chú
+  var KO={getLgMien:1,getCbvh:1,getTG:1,getViHanh:1,getLichSu:1,cbCheck:1,tgCheck:1,vhCheck:1,taiLaiWeb:1,saveNoteLS:1,deleteNoteLS:1,saveViHanh:1,deleteViHanh:1};
+  function goi(fn,a){return fetch(WEB,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({rpc:fn,a:a})}).then(function(r){return r.json()}).then(function(o){if(!o||!('v' in o))throw new Error((o&&o.e)||'Lỗi máy chủ');return o.v})}
+  function run(ok,no){return new Proxy({},{get:function(t,k){
+    if(k==='withSuccessHandler')return function(g){return run(g,no)};
+    if(k==='withFailureHandler')return function(g){return run(ok,g)};
+    if(k==='withUserObject')return function(){return run(ok,no)};
+    return function(){var a=[].slice.call(arguments),fn=String(k);
+      if(fn==='taiLaiWeb')XOA=Date.now();
+      if(KO[fn]){goi(fn,a).then(function(v){ok&&ok(v)},function(e){no&&no(e)});return}
+      var kk='so:'+fn+':'+JSON.stringify(a);
+      K.lay(kk).then(function(c){
+        var cu=c&&c.t>XOA?c.v:null,da=cu!==null;
+        if(da){try{ok&&ok(JSON.parse(cu))}catch(e){console.error(e)}
+          if(VUA[kk]&&Date.now()-VUA[kk]<60e3)return}
+        goi(fn,a).then(function(v){var s=JSON.stringify(v===undefined?null:v);VUA[kk]=Date.now();
+          K.luu(kk,s).then(function(){if(!da)ok&&ok(JSON.parse(s));else if(s!==cu&&window.__vhMoi)window.__vhMoi(fn)})},function(e){if(!da)no&&no(e)})})
+    }}})}
+  window.DASH_URL_APP=WEB;K.don(10);
+  window.google={script:{run:run(null,null),host:{close:function(){},setHeight:function(){},setWidth:function(){}},url:{getLocation:function(cb){var q=new URLSearchParams(SEARCH),p={},ps={};q.forEach(function(v,k){p[k]=v;(ps[k]=ps[k]||[]).push(v)});p.app='1';ps.app=['1'];setTimeout(function(){cb({parameter:p,parameters:ps,hash:''})},0)}}}};
+}
+var STUB='<script>('+stub.toString()+')('+JSON.stringify(WEB)+','+JSON.stringify(location.search).replace(/</g,'\\u003c')+','+kho.toString()+');<\/script>';
+function ve(h){var m=/<head[^>]*>/i.exec(h),j=m?m.index+m[0].length:0;f.onload=function(){setTimeout(an,60)};f.srcdoc=h.slice(0,j)+STUB+h.slice(j)}
+function cu_(){f.onload=function(){setTimeout(an,400)};f.src=WEB+(location.search||'')}   // dự phòng: mở thẳng link dashboard
+function lay(){return fetch(WEB+'?api=html',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){if(t.length<20000||!/<\/body>/i.test(t)||t.indexOf('dashAppCss')<0)throw 0;return t})}
+var K=kho();
+K.lay('html').then(function(c){
+  if(c&&c.v){ve(c.v);lay().then(function(t){if(t!==c.v)K.luu('html',t)}).catch(function(){})}
+  else if(!navigator.onLine)document.getElementById('off').style.display='flex';
+  else lay().then(function(t){K.luu('html',t);ve(t)}).catch(cu_);
+  addEventListener('online',function(){if(!c)location.reload()});
+});
+setTimeout(an,9000);
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
+</script>
+</body>
+</html>

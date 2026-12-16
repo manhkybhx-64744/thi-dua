@@ -1,0 +1,17 @@
+{
+  "name": "BHX Vận hành",
+  "short_name": "BHX Vận hành",
+  "description": "Dashboard KQKD KV 64744 MẠNH KỲ",
+  "lang": "vi",
+  "id": "bhx-van-hanh",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0a5a37",
+  "theme_color": "#0a5a37",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
