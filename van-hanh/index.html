@@ -71,7 +71,7 @@ function cu_(){f.onload=function(){setTimeout(an,400)};f.src=WEB+(location.searc
 function lay(){return fetch(WEB+'?api=html',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){if(t.length<20000||!/<\/body>/i.test(t)||t.indexOf('dashAppCss')<0)throw 0;return t})}
 var K=kho();
 K.lay('html').then(function(c){
-  if(c&&c.v){ve(c.v);lay().then(function(t){if(t!==c.v)K.luu('html',t)}).catch(function(){})}
+  if(c&&c.v){ve(c.v);lay().then(function(t){if(t!==c.v)K.luu('html',t).then(function(){ve(t)})}).catch(function(){})}   // 19/12: dashboard có bản mới (deploy) → vẽ lại ngay, không đợi lần mở sau
   else if(!navigator.onLine)document.getElementById('off').style.display='flex';
   else lay().then(function(t){K.luu('html',t);ve(t)}).catch(cu_);
   addEventListener('online',function(){if(!c)location.reload()});
