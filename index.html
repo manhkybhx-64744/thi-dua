@@ -40,7 +40,7 @@ var f=document.getElementById('app'),sp=document.getElementById('splash');
 function an(){sp.classList.add('an')}
 function stub(WEB,SEARCH){
   // 16/12 anh: bấm Tải lại phải lên số mới → taiLaiSo xóa nhớ (XOA), các lệnh sau đi thẳng máy chủ; số mới khác số đã nhớ → tự vẽ lại tab đang xem
-  var KO={kiemPin:1,taiLaiSo:1,getMienSLMien:1,getTaoMien:1},XOA=0,VUA={},hen=0;
+  var KO={kiemPin:1,taiLaiSo:1,getMienSLMien:1,getTaoMien:1,getThuongT12:1},XOA=0,VUA={},hen=0;
   function goi(fn,a){return fetch(WEB,{method:'POST',cache:'no-store',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({rpc:fn,a:a})}).then(function(r){return r.json()}).then(function(o){if(!o||o.e)throw new Error((o&&o.e)||'Lỗi máy chủ');return o.v})}
   function luu(k,s){var v=JSON.stringify({t:Date.now(),s:s});try{localStorage.setItem(k,v)}catch(e){try{Object.keys(localStorage).forEach(function(x){if(x.indexOf('tdc:')===0)localStorage.removeItem(x)});localStorage.setItem(k,v)}catch(e2){}}}
   function doc(k){try{var o=JSON.parse(localStorage.getItem(k)||'null');return o&&typeof o.s==='string'&&o.t>XOA?o.s:null}catch(e){return null}}
