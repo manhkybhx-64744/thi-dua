@@ -67,7 +67,7 @@ function ve(h){var b=h.search(/<\/body>/i);if(b>0)h=h.slice(0,b)+'<style id="men
 function cu_(){var q=new URLSearchParams(location.search);q.set('app','1');f.onload=function(){setTimeout(an,400)};f.src=WEB+'?'+q.toString()}
 function lay(){return fetch(HTML_URL,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){if(t.length<20000||!/<\/body>/i.test(t))throw 0;return t})}
 var c=null;try{c=localStorage.getItem(K)}catch(e){}
-if(c){ve(c);lay().then(function(t){if(t!==c){try{localStorage.setItem(K,t)}catch(e){}}}).catch(function(){})}
+if(c){ve(c);lay().then(function(t){if(t!==c){try{localStorage.setItem(K,t)}catch(e){}c=t;ve(t)}}).catch(function(){})}   // 21/12: web thi đua có bản mới (deploy) → vẽ lại ngay, không đợi lần mở sau
 else{lay().then(function(t){try{localStorage.setItem(K,t)}catch(e){}ve(t)}).catch(cu_)}
 setTimeout(an,9000);
 if(!navigator.onLine&&!c){document.getElementById('off').style.display='flex'}
