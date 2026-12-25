@@ -46,7 +46,7 @@ function kho(){   // kho khoá → {t,v}; hỏng kho thì app vẫn chạy, ch�
 function stub(WEB,SEARCH,kho){
   var K=kho(),VUA={},XOA=0;
   // không nhớ: tab 🔒, kiểm mã, hồ sơ có ghi chú
-  var KO={getLgMien:1,getCbvh:1,getTG:1,getViHanh:1,getLichSu:1,cbCheck:1,tgCheck:1,vhCheck:1,taiLaiWeb:1,saveNoteLS:1,deleteNoteLS:1,saveViHanh:1,deleteViHanh:1};
+  var KO={getLgMien:1,getCbvh:1,getTG:1,getTG27:1,getViHanh:1,getLichSu:1,cbCheck:1,tgCheck:1,vhCheck:1,taiLaiWeb:1,saveNoteLS:1,deleteNoteLS:1,saveViHanh:1,deleteViHanh:1};
   function goi(fn,a){window.__vhCho=(window.__vhCho||0)+1;var xong=function(){window.__vhCho=Math.max(0,(window.__vhCho||1)-1);window.__vhXong=Date.now()};return fetch(WEB,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({rpc:fn,a:a})}).then(function(r){return r.json()}).then(function(o){xong();if(!o||!('v' in o))throw new Error((o&&o.e)||'Lỗi máy chủ');return o.v},function(e){xong();throw e})}   // 24/12: đếm lời gọi đang chờ (__vhCho) để giữ chiều cao trang tới khi số về hết
   function run(ok,no){return new Proxy({},{get:function(t,k){
     if(k==='withSuccessHandler')return function(g){return run(g,no)};
