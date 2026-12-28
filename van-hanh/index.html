@@ -32,6 +32,8 @@ html,body{margin:0;height:100%;background:#0a5a37;overflow:hidden}
 <div id="splash"><img src="icon-192.png" alt=""><div>BHX Vận hành</div><div class="dot"></div></div>
 <div id="off">Mất kết nối mạng.<br>Bật mạng rồi mở lại app.</div>
 <script>
+// 28/12 quyền Gmail: cổng BHX Đăng nhập trả về app kèm ?tk= → lưu cho trang trong app (cùng origin nên 2 app dùng chung)
+try{var _tk=new URLSearchParams(location.search).get('tk');if(_tk&&/^[\w\-+\/=.]+$/.test(_tk))localStorage.setItem('bhx_tk',_tk)}catch(e){}
 // 16/12/2026: vỏ app cho Dashboard KQKD. Giao diện + số lần trước nằm trong IndexedDB "bhx-vh" (không dùng chung chỗ với app Thi đua), mở ra thấy ngay; số mới về thì tự thay.
 var WEB='https://script.google.com/macros/s/AKfycbyNwwIEql1TGRXVtRI9qSPyrZyIwCark0UuQJLT25ZTbz8ZPVzO5S6d_7wa9Hk6mWuA/exec';
 var f=document.getElementById('app'),sp=document.getElementById('splash');

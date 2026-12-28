@@ -32,6 +32,8 @@ html,body{margin:0;height:100%;background:#0a5a37;overflow:hidden}
 <div id="splash"><img src="icon-192.png" alt=""><div>BHX Thi đua</div><div class="dot"></div></div>
 <div id="off">Mất kết nối mạng.<br>Bật mạng rồi mở lại app.</div>
 <script>
+// 28/12 quyền Gmail: cổng BHX Đăng nhập trả về app kèm ?tk= → lưu cho trang trong app (cùng origin nên 2 app dùng chung)
+try{var _tk=new URLSearchParams(location.search).get('tk');if(_tk&&/^[\w\-+\/=.]+$/.test(_tk))localStorage.setItem('bhx_tk',_tk)}catch(e){}
 // 16/12 anh: mở nhanh – giao diện lưu sẵn trong app (localStorage), số lấy thẳng qua rpc + nhớ số lần trước
 var WEB='https://script.google.com/macros/s/AKfycbxxErG6XQGOhpmsn2VqHUer0pA5pjJQ1zTFNc82Z91QAufROjPmT2sEVnazV52G9OtaTA/exec';
 var HTML_URL=window.TD_HTML_URL||(WEB+'?api=html');
