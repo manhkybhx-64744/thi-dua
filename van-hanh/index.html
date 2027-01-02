@@ -24,10 +24,11 @@ html,body{margin:0;height:100%;background:#0a5a37;overflow:hidden}
 .dot{width:28px;height:28px;border:3px solid rgba(255,255,255,.3);border-top-color:#ffd600;border-radius:50%;animation:q 1s linear infinite}
 @keyframes q{to{transform:rotate(360deg)}}
 #off{display:none;position:fixed;inset:0;background:#0a5a37;color:#fff;font:600 15px system-ui,sans-serif;align-items:center;justify-content:center;text-align:center;padding:24px}
+html,body{background:var(--nen,#0a5a37)!important}#top{position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top);background:var(--dinh,#0a5a37)!important}#bot{background:var(--nen,#eef2f0)!important}
 </style>
 </head>
 <body>
-<div id="bot"></div>
+<div id="top"></div><div id="bot"></div>
 <iframe id="app" title="BHX Vận hành" allow="clipboard-write; web-share; fullscreen; geolocation"></iframe>
 <div id="splash"><img src="icon-192.png" alt=""><div>BHX Vận hành</div><div class="dot"></div></div>
 <div id="off">Mất kết nối mạng.<br>Bật mạng rồi mở lại app.</div>
@@ -38,6 +39,9 @@ function tkQ(s){try{var q=new URLSearchParams(s||''),t=localStorage.getItem('bhx
 // 16/12/2026: vỏ app cho Dashboard KQKD. Giao diện + số lần trước nằm trong IndexedDB "bhx-vh" (không dùng chung chỗ với app Thi đua), mở ra thấy ngay; số mới về thì tự thay.
 var WEB='https://script.google.com/macros/s/AKfycbyNwwIEql1TGRXVtRI9qSPyrZyIwCark0UuQJLT25ZTbz8ZPVzO5S6d_7wa9Hk6mWuA/exec';
 var f=document.getElementById('app'),sp=document.getElementById('splash');
+// 02/01 anh: bỏ 2 dải xanh trên/dưới – vùng giờ/pin + thanh Home lấy đúng màu nền trang (nền sáng: trên giữ xanh cho chữ giờ trắng dễ đọc)
+(function(){var tc=document.querySelector('meta[name=theme-color]');function nen(){try{var d=f.contentDocument;if(!d||!d.body)return;var c=getComputedStyle(d.body).backgroundColor;if(!c||/rgba\(0, 0, 0, 0\)|transparent/.test(c))c=getComputedStyle(d.documentElement).backgroundColor;var m=(c||'').match(/\d+/g);if(!m||m.length<3||(m.length>3&&+m[3]===0))return;var L=(m[0]*299+m[1]*587+m[2]*114)/1000,r=document.documentElement.style,t=L<100?c:'#0a5a37';r.setProperty('--nen',c);r.setProperty('--dinh',t);if(tc)tc.setAttribute('content',t)}catch(e){}}setInterval(nen,1200)})();
+
 function an(){sp.classList.add('an')}
 function cho(){var t0=Date.now(),ln=-1,on=0;(function q(){var d=null;try{d=f.contentDocument}catch(e){}var l=d&&d.getElementById('loading'),h=d&&d.body?d.body.scrollHeight:0,b=l&&l.classList.contains('on');if(!b&&h>0&&h===ln){if(++on>=2)return an()}else on=0;ln=h;if(Date.now()-t0>2500)return an();setTimeout(q,100)})()}   // 24/12: giữ màn chờ tới khi trang vẽ xong số (hết cảnh mở ra khung trống rồi số đẩy trang nhảy), tối đa 2,5 s
 function kho(){   // kho khoá → {t,v}; hỏng kho thì app vẫn chạy, chỉ không nhớ

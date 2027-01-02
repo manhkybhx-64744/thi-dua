@@ -24,6 +24,7 @@ html,body{margin:0;height:100%;background:#0a5a37;overflow:hidden}
 .dot{width:28px;height:28px;border:3px solid rgba(255,255,255,.3);border-top-color:#ffd600;border-radius:50%;animation:q 1s linear infinite}
 @keyframes q{to{transform:rotate(360deg)}}
 #off{display:none;position:fixed;inset:0;background:#0a5a37;color:#fff;font:600 15px system-ui,sans-serif;align-items:center;justify-content:center;text-align:center;padding:24px}
+html,body{background:var(--nen,#0a5a37)!important}#top{position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top);background:var(--dinh,#0a5a37)!important}#bot{background:var(--nen,#eef2f0)!important}
 </style>
 </head>
 <body>
@@ -40,6 +41,9 @@ var WEB='https://script.google.com/macros/s/AKfycbxxErG6XQGOhpmsn2VqHUer0pA5pjJQ
 var HTML_URL=window.TD_HTML_URL||(WEB+'?api=html');
 var K=window.TD_K||'td_html';
 var f=document.getElementById('app'),sp=document.getElementById('splash');
+// 02/01 anh: bỏ 2 dải xanh trên/dưới – vùng giờ/pin + thanh Home lấy đúng màu nền trang (nền sáng: trên giữ xanh cho chữ giờ trắng dễ đọc)
+(function(){var tc=document.querySelector('meta[name=theme-color]');function nen(){try{var d=f.contentDocument;if(!d||!d.body)return;var c=getComputedStyle(d.body).backgroundColor;if(!c||/rgba\(0, 0, 0, 0\)|transparent/.test(c))c=getComputedStyle(d.documentElement).backgroundColor;var m=(c||'').match(/\d+/g);if(!m||m.length<3||(m.length>3&&+m[3]===0))return;var L=(m[0]*299+m[1]*587+m[2]*114)/1000,r=document.documentElement.style,t=L<100?c:'#0a5a37';r.setProperty('--nen',c);r.setProperty('--dinh',t);if(tc)tc.setAttribute('content',t)}catch(e){}}setInterval(nen,1200)})();
+
 function an(){sp.classList.add('an')}
 function stub(WEB,SEARCH){
   // 16/12 anh: bấm Tải lại phải lên số mới → taiLaiSo xóa nhớ (XOA), các lệnh sau đi thẳng máy chủ; số mới khác số đã nhớ → tự vẽ lại tab đang xem
