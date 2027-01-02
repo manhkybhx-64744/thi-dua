@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#0a5a37">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="BHX Vận hành">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -39,8 +39,8 @@ function tkQ(s){try{var q=new URLSearchParams(s||''),t=localStorage.getItem('bhx
 // 16/12/2026: vỏ app cho Dashboard KQKD. Giao diện + số lần trước nằm trong IndexedDB "bhx-vh" (không dùng chung chỗ với app Thi đua), mở ra thấy ngay; số mới về thì tự thay.
 var WEB='https://script.google.com/macros/s/AKfycbyNwwIEql1TGRXVtRI9qSPyrZyIwCark0UuQJLT25ZTbz8ZPVzO5S6d_7wa9Hk6mWuA/exec';
 var f=document.getElementById('app'),sp=document.getElementById('splash');
-// 02/01 anh: bỏ 2 dải xanh trên/dưới – vùng giờ/pin + thanh Home lấy đúng màu nền trang (nền sáng: trên giữ xanh cho chữ giờ trắng dễ đọc)
-(function(){var tc=document.querySelector('meta[name=theme-color]');function nen(){try{var d=f.contentDocument;if(!d||!d.body)return;var c=getComputedStyle(d.body).backgroundColor;if(!c||/rgba\(0, 0, 0, 0\)|transparent/.test(c))c=getComputedStyle(d.documentElement).backgroundColor;var m=(c||'').match(/\d+/g);if(!m||m.length<3||(m.length>3&&+m[3]===0))return;var L=(m[0]*299+m[1]*587+m[2]*114)/1000,r=document.documentElement.style,t=L<100?c:'#0a5a37';r.setProperty('--nen',c);r.setProperty('--dinh',t);if(tc)tc.setAttribute('content',t)}catch(e){}}setInterval(nen,1200)})();
+// 02/01 anh: bỏ 2 dải xanh (v2: thanh trạng thái 'default' – iOS tự trắng/đen theo giao diện; màu lấy cả nền gradient, đổi sáng/tối khi app đang mở) trên/dưới – vùng giờ/pin + thanh Home lấy đúng màu nền trang (nền sáng: trên giữ xanh cho chữ giờ trắng dễ đọc)
+(function(){var tc=document.querySelector('meta[name=theme-color]'),mq=matchMedia('(prefers-color-scheme: dark)');function rgb(s){var m=(s||'').match(/rgba?\([^)]*\)/g);return m||[]}function op(c){var m=c.match(/[\d.]+/g);return m&&m.length>=3&&!(m.length>3&&+m[3]===0)}function lum(c){var m=c.match(/[\d.]+/g);return(m[0]*299+m[1]*587+m[2]*114)/1000}function nen(){var t,b;try{var d=f.contentDocument;if(d&&d.body){[d.body,d.documentElement].some(function(e){var cs=getComputedStyle(e),c=cs.backgroundColor;if(op(c)){t=b=c;return true}var g=rgb(cs.backgroundImage).filter(op);if(g.length){t=g[0];b=g[g.length-1];return true}})}}catch(e){}if(!t){t=b=mq.matches?'rgb(13, 18, 16)':'rgb(238, 242, 240)'}var r=document.documentElement.style,top=lum(t)<100?t:'#0a5a37';r.setProperty('--nen',b);r.setProperty('--dinh',top);if(tc)tc.setAttribute('content',t)}nen();setInterval(nen,1000);try{mq.addEventListener('change',nen)}catch(e){}})();
 
 function an(){sp.classList.add('an')}
 function cho(){var t0=Date.now(),ln=-1,on=0;(function q(){var d=null;try{d=f.contentDocument}catch(e){}var l=d&&d.getElementById('loading'),h=d&&d.body?d.body.scrollHeight:0,b=l&&l.classList.contains('on');if(!b&&h>0&&h===ln){if(++on>=2)return an()}else on=0;ln=h;if(Date.now()-t0>2500)return an();setTimeout(q,100)})()}   // 24/12: giữ màn chờ tới khi trang vẽ xong số (hết cảnh mở ra khung trống rồi số đẩy trang nhảy), tối đa 2,5 s

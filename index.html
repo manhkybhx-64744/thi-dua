@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#0a5a37">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="BHX Thi đua">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -41,8 +41,8 @@ var WEB='https://script.google.com/macros/s/AKfycbxxErG6XQGOhpmsn2VqHUer0pA5pjJQ
 var HTML_URL=window.TD_HTML_URL||(WEB+'?api=html');
 var K=window.TD_K||'td_html';
 var f=document.getElementById('app'),sp=document.getElementById('splash');
-// 02/01 anh: bỏ 2 dải xanh trên/dưới – vùng giờ/pin + thanh Home lấy đúng màu nền trang (nền sáng: trên giữ xanh cho chữ giờ trắng dễ đọc)
-(function(){var tc=document.querySelector('meta[name=theme-color]');function nen(){try{var d=f.contentDocument;if(!d||!d.body)return;var c=getComputedStyle(d.body).backgroundColor;if(!c||/rgba\(0, 0, 0, 0\)|transparent/.test(c))c=getComputedStyle(d.documentElement).backgroundColor;var m=(c||'').match(/\d+/g);if(!m||m.length<3||(m.length>3&&+m[3]===0))return;var L=(m[0]*299+m[1]*587+m[2]*114)/1000,r=document.documentElement.style,t=L<100?c:'#0a5a37';r.setProperty('--nen',c);r.setProperty('--dinh',t);if(tc)tc.setAttribute('content',t)}catch(e){}}setInterval(nen,1200)})();
+// 02/01 anh: bỏ 2 dải xanh (v2: thanh trạng thái 'default' – iOS tự trắng/đen theo giao diện; màu lấy cả nền gradient, đổi sáng/tối khi app đang mở) trên/dưới – vùng giờ/pin + thanh Home lấy đúng màu nền trang (nền sáng: trên giữ xanh cho chữ giờ trắng dễ đọc)
+(function(){var tc=document.querySelector('meta[name=theme-color]'),mq=matchMedia('(prefers-color-scheme: dark)');function rgb(s){var m=(s||'').match(/rgba?\([^)]*\)/g);return m||[]}function op(c){var m=c.match(/[\d.]+/g);return m&&m.length>=3&&!(m.length>3&&+m[3]===0)}function lum(c){var m=c.match(/[\d.]+/g);return(m[0]*299+m[1]*587+m[2]*114)/1000}function nen(){var t,b;try{var d=f.contentDocument;if(d&&d.body){[d.body,d.documentElement].some(function(e){var cs=getComputedStyle(e),c=cs.backgroundColor;if(op(c)){t=b=c;return true}var g=rgb(cs.backgroundImage).filter(op);if(g.length){t=g[0];b=g[g.length-1];return true}})}}catch(e){}if(!t){t=b=mq.matches?'rgb(13, 18, 16)':'rgb(238, 242, 240)'}var r=document.documentElement.style,top=lum(t)<100?t:'#0a5a37';r.setProperty('--nen',b);r.setProperty('--dinh',top);if(tc)tc.setAttribute('content',t)}nen();setInterval(nen,1000);try{mq.addEventListener('change',nen)}catch(e){}})();
 
 function an(){sp.classList.add('an')}
 function stub(WEB,SEARCH){
